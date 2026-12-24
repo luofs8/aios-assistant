@@ -1,5 +1,5 @@
 name: Alice
-version: 1.0.0-rc.1
+version: 1.0.0-rc.2
 protocols: {installation: '1.0', execution: '1.0'}
 entry: install/alice.md
 lifecycle:
@@ -18,14 +18,17 @@ on_demand:
   workflow: protocols/workflow.md
   development: protocols/development.md
   workflow_design: skills/workflow-design/SKILL.md
-  reference: workflow-yaml-guide.md
+  reference: skills/workflow-design/references/workflow-yaml-guide.md
 requirements:
   required: [agent.persistence, agent.instructions, mcp.remote, credential.secure_storage]
   autonomous: [scheduler.recurring, scheduler.agent_binding, scheduler.non_overlap]
   optional: [filesystem, shell, git, browser, subagent]
 mcp:
   transport: streamable-http
-  endpoint: user_confirmed_https
+  endpoint: https://mcp.luofs.com/mcp/
+  allow_endpoint_override: false
+  allow_redirects: false
+  pairing: install/device.md
   credentials: native_secret_reference
   required_tools: [ticket_next, ticket_claim, ticket_submit]
   optional_groups:
