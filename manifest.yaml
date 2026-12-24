@@ -1,5 +1,5 @@
 name: Alice
-version: 1.0.0-rc.2
+version: 1.0.0-rc.3
 protocols: {installation: '1.0', execution: '1.0'}
 entry: install/alice.md
 lifecycle:
@@ -20,8 +20,10 @@ on_demand:
   workflow_design: skills/workflow-design/SKILL.md
   reference: skills/workflow-design/references/workflow-yaml-guide.md
 requirements:
-  required: [agent.persistence, agent.instructions, mcp.remote, credential.secure_storage]
-  autonomous: [scheduler.recurring, scheduler.agent_binding, scheduler.non_overlap]
+  prepared: [trusted_snapshot]
+  installed: [persistent_identity, core_instructions]
+  connected: [mcp.remote, protected_credentials, verified_instance]
+  autonomous: [scheduler.recurring, verified_binding, original_trigger_time, server_duty_lease]
   optional: [filesystem, shell, git, browser, subagent]
 mcp:
   transport: streamable-http
@@ -29,10 +31,11 @@ mcp:
   allow_endpoint_override: false
   allow_redirects: false
   pairing: install/device.md
-  credentials: native_secret_reference
+  credentials: [native_oauth_pkce, secure_device_exchange, protected_manual_entry]
   required_tools: [ticket_next, ticket_claim, ticket_submit]
   optional_groups:
     workflow: [run_next, run_fill]
+    scheduling: [instance_info, duty_lease]
     patrol: [duty_cycle]
     development: [devflow_source, devflow_status, devflow_renew, devflow_candidate]
 schedule:

@@ -10,7 +10,7 @@
 | 唯一调度 | 同实例仅一个启用任务，每小时、无补跑、防重入、绑定正确身份和连接，可见下次时间 |
 | 首次真实值班 | 定时触发记录与同一实例同一时段的服务端值班记录相符，无授权或身份错误；空闲也可通过 |
 
-配置完整尚未首次触发为 `pending_verification`，全部通过才是 `active`。手动模式或新装缺项为 `partial`，此前可运行现在异常为 `degraded`。没有安装记录且核实不存在为 `not_installed`，执行中为 `installing`，授权确认被撤销为 `revoked`。手动测试、已有历史记录或单纯看到任务列表均不能替代本次真实调度。无法独立核对服务端记录时保留待验证。
+按最后通过阶段报告 prepared → installed → connected → manual_ready → autonomous_ready → autonomous_verified。缺少授权标记 authorization_required；缺少正确调度标记 schedule_required；扩展缺失另列 degraded 和不可用能力，不抹去已通过阶段。未真实触发保留 pending_verification；撤销为 revoked。手动测试、已有历史记录或单纯看到任务列表均不能替代本次真实调度。无法独立核对服务端记录时保留待验证。
 
 ```yaml
 status: installing
