@@ -1,0 +1,43 @@
+name: Alice
+version: 1.0.0-rc.1
+protocols: {installation: '1.0', execution: '1.0'}
+entry: install/alice.md
+lifecycle:
+  doctor: install/doctor.md
+  upgrade: install/upgrade.md
+  uninstall: install/uninstall.md
+identity: alice/AGENT.md
+always_load:
+  - alice/SOUL.md
+  - alice/CAPABILITIES.md
+  - protocols/security.md
+  - protocols/duty.md
+  - protocols/execution.md
+  - protocols/recovery.md
+on_demand:
+  workflow: protocols/workflow.md
+  development: protocols/development.md
+  workflow_design: skills/workflow-design/SKILL.md
+  reference: workflow-yaml-guide.md
+requirements:
+  required: [agent.persistence, agent.instructions, mcp.remote, credential.secure_storage]
+  autonomous: [scheduler.recurring, scheduler.agent_binding, scheduler.non_overlap]
+  optional: [filesystem, shell, git, browser, subagent]
+mcp:
+  transport: streamable-http
+  endpoint: user_confirmed_https
+  credentials: native_secret_reference
+  required_tools: [ticket_next, ticket_claim, ticket_submit]
+  optional_groups:
+    workflow: [run_next, run_fill]
+    patrol: [duty_cycle]
+    development: [devflow_source, devflow_status, devflow_renew, devflow_candidate]
+schedule:
+  key: alice.duty.hourly
+  name: Alice 自主值班
+  interval: PT1H
+  singleton: true
+  concurrency: forbid
+  catch_up: false
+  instructions: schedules/duty.md
+verification: tests/installation.md

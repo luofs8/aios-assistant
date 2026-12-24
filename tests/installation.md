@@ -1,0 +1,39 @@
+# 安装验收
+
+每项填写 passed、failed、pending 或 not_applicable，并附脱敏证据。不要用样例代替实测。没有权限读取的项目记 pending。状态由下列条件判定，不是 AIOS 新增 API。
+
+| 检查 | 通过证据 |
+|---|---|
+| 来源、版本 | 固定提交或可信本地快照，清单与资源版本一致 |
+| 智能体持久化 | 新会话加载正确身份、版本、单实例上限与失租规则 |
+| MCP 与身份 | 初始化成功、必要工具齐全、授权归属经服务端或用户确认，秘密不出安全存储 |
+| 唯一调度 | 同实例仅一个启用任务，每小时、无补跑、防重入、绑定正确身份和连接，可见下次时间 |
+| 首次真实值班 | 定时触发记录与同一实例同一时段的服务端值班记录相符，无授权或身份错误；空闲也可通过 |
+
+配置完整尚未首次触发为 `pending_verification`，全部通过才是 `active`。手动模式或新装缺项为 `partial`，此前可运行现在异常为 `degraded`。没有安装记录且核实不存在为 `not_installed`，执行中为 `installing`，授权确认被撤销为 `revoked`。手动测试、已有历史记录或单纯看到任务列表均不能替代本次真实调度。无法独立核对服务端记录时保留待验证。
+
+```yaml
+status: installing
+version: null
+runtime: {name: null, version: null, os: null}
+instance_label: null
+checks:
+  source: pending
+  persistent_identity: pending
+  mcp_identity: pending
+  unique_schedule: pending
+  first_scheduled_run: pending
+evidence_refs: []
+next_run_with_timezone: null
+remaining_actions: []
+```
+
+## 隔离环境验收矩阵
+
+使用测试账号、无外发测试队列和受控调度。每个载体版本均独立记录，不能从一个载体推断另一个。
+
+1. 首装后重启，重新执行安装两次：一个身份、一条连接、一个任务，资源 ID 不变。
+2. 旧手工同名任务、身份冲突、重复触发：不自动接管、不重复执行。
+3. 缺安全存储时不落凭据；缺调度时经确认仅手动；授权取消不留下活跃任务。
+4. 真实时钟触发空闲轮次，核对实例与时段；断网、失租、超时分别验证停止及对账，不重放写入。
+5. 按 [升级](../install/upgrade.md) 注入资源缺失，验证回退；按 [卸载](../install/uninstall.md) 重复执行两次，确认其他实例不受影响。
