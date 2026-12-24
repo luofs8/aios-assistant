@@ -4,7 +4,7 @@
 
 ## 1. 确认来源与能力（只读）
 
-`main` 是引导入口，不要求 main 自身签名。仅从 https://mcp.luofs.com/alice/release.json 获取官方 HTTPS 发行确认，拒绝跳转。核实 repository=luofs8/aios-assistant、commit 为 40 位小写十六进制，仅从 `https://raw.githubusercontent.com/luofs8/aios-assistant/{commit}/` 取同版文件并按 files 核对字节 SHA-256；或核对 archive_sha256 后安全解压官方包，拒绝重复、越界、符号链接和未知文件。清单缺失时请用户确认完整提交或提供可信本地检出。先读固定版安装正文、[清单](../manifest.yaml) 和 [版本](../VERSION)，确认版本一致、协议主版本 1。禁止混用浮动资源或直接执行下载脚本。
+`main` 是引导入口，不要求 main 自身签名。仅从 https://mcp.luofs.com/alice/release.json 获取官方 HTTPS 发行确认，拒绝跳转。核实 repository=luofs8/aios-assistant、commit 为 40 位小写十六进制，仅从 `https://raw.githubusercontent.com/luofs8/aios-assistant/{commit}/` 取同版文件并按 files 核对字节 SHA-256；或从清单给出的官方 archive_url 下载归档并核对 archive_sha256 后安全解压，拒绝重复、越界、符号链接和未知文件。清单缺失时请用户确认完整提交或提供可信本地检出。先读固定版安装正文、[清单](../manifest.yaml) 和 [版本](../VERSION)，确认版本一致、协议主版本 1。禁止混用浮动资源或直接执行下载脚本。
 
 先读 [安全约束](../protocols/security.md)，按当前载体版本原生接口和官方文档分阶段核实。优先导入归档或直接下载，不要求模型逐字转写。可信快照为 prepared。资源缺失只暂停依赖阶段，不回退独立成功项。每阶段记录私有检查点。复用已有 installation_id 作为 installation、已建专家、原连接与任务；原地补缺，不覆盖用户定制。
 

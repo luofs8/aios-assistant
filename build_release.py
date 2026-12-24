@@ -30,6 +30,7 @@ def build(out):
         for path,data in files.items():
             z.writestr(ZipInfo(path),data)
     pin=dict(repository='luofs8/aios-assistant',version=version,commit=rev,archive=archive.name,
+             archive_url='https://mcp.luofs.com/alice/archive/'+archive.name,
              archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),
              files={p:hashlib.sha256(b).hexdigest() for p,b in files.items()})
     (out/'release.json').write_text(json.dumps(pin,indent=2,sort_keys=True)+'\n')
