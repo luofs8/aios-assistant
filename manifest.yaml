@@ -1,4 +1,5 @@
 name: Alice
+# 唯一版本来源；引导/说明类小变动不强制升 rc 号，兼容性以 protocols 主版本为准。
 version: 1.0.0-rc.3
 protocols: {installation: '1.0', execution: '1.0'}
 entry: install/alice.md
@@ -20,6 +21,7 @@ on_demand:
   workflow_design: skills/workflow-design/SKILL.md
   reference: skills/workflow-design/references/workflow-yaml-guide.md
 requirements:
+  # trusted_snapshot 指本次安装锁定的单一固定 commit 的全部指引文本
   prepared: [trusted_snapshot]
   installed: [persistent_identity, core_instructions]
   connected: [mcp.remote, protected_credentials, verified_instance]

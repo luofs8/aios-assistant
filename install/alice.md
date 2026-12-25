@@ -4,9 +4,9 @@
 
 ## 1. 确认来源与能力（只读）
 
-`main` 是引导入口，不要求 main 自身签名。仅从 https://mcp.luofs.com/alice/release.json 获取官方 HTTPS 发行确认，拒绝跳转。核实 repository=luofs8/aios-assistant、commit 为 40 位小写十六进制，仅从 `https://raw.githubusercontent.com/luofs8/aios-assistant/{commit}/` 取同版文件并按 files 核对字节 SHA-256；或从清单给出的官方 archive_url 下载归档并核对 archive_sha256 后安全解压，拒绝重复、越界、符号链接和未知文件。清单缺失时请用户确认完整提交或提供可信本地检出。先读固定版安装正文、[清单](../manifest.yaml) 和 [版本](../VERSION)，确认版本一致、协议主版本 1。禁止混用浮动资源或直接执行下载脚本。
+`main` 只是引导入口，供人获取最新固定提交，不作为安装正文；安装器不得直接从 `main` 读取指引。由用户或可信本地检出提供一个 40 位小写十六进制固定 commit，在本次安装内锁定它，不再更换。本次安装所需全部指引文件一律从 `https://raw.githubusercontent.com/luofs8/aios-assistant/{commit}/` 读取，或以可信本地检出的同一提交为准；禁止混用不同 commit 的文件、浮动资源或直接执行下载脚本。先读固定版安装正文与 [清单](../manifest.yaml)，确认协议主版本 1。
 
-先读 [安全约束](../protocols/security.md)，按当前载体版本原生接口和官方文档分阶段核实。优先导入归档或直接下载，不要求模型逐字转写。可信快照为 prepared。资源缺失只暂停依赖阶段，不回退独立成功项。每阶段记录私有检查点。复用已有 installation_id 作为 installation、已建专家、原连接与任务；原地补缺，不覆盖用户定制。
+先读 [安全约束](../protocols/security.md)，按当前载体版本原生接口和官方文档分阶段核实。优先按固定 commit 读取或下载指引全文，不要求模型逐字转写。可信快照为 prepared。资源缺失只暂停依赖阶段，不回退独立成功项。每阶段记录私有检查点。复用已有 installation_id 作为 installation、已建专家、原连接与任务；原地补缺，不覆盖用户定制。
 
 ## 2. 查重与授权
 
@@ -16,7 +16,7 @@
 
 ## 3. 创建并验证
 
-1. 通过原生专家、独立智能体或持久项目加载 identity 与 always_load 全文。无创建权限则引导用户导入，在 Alice 新会话验证版本、单实例上限和失租行为后标记 installed；聊天扮演不算安装。on_demand 可按固定提交和摘要延迟读取，缺失时另列 degraded 和受影响功能。安装管理资料无需常驻。
+1. 通过原生专家、独立智能体或持久项目加载 identity 与 always_load 全文。无创建权限则引导用户导入，在 Alice 新会话验证版本、单实例上限和失租行为后标记 installed；聊天扮演不算安装。on_demand 可按同一固定提交延迟读取，缺失时另列 degraded 和受影响功能。安装管理资料无需常驻。
 2. 复用已核实连接；新装按 [授权](device.md) 依次选择原生 OAuth、安全设备配对或受保护人工输入。缺条件标记 authorization_required，保留已建身份，不经聊天接收明文。
 3. 绑定专属连接，仅做 MCP 初始化、工具发现和已提供的只读身份核对；无身份接口时由用户从 AIOS 授权记录核对对应实例。缺少 required_tools、归属不明或凭据需每次手工输入则不激活。不得用领单、巡检或写入验证连接。
 4. 身份核实后标记 connected，手动能力通过为 manual_ready。仅在用户同意真实业务、能提供原始计划时间、发现 instance_info 和 duty_lease、可正确绑定专属连接时，按清单绑定同一 Alice、固定资源及 [完整值班指令](../schedules/duty.md)。不能代建则由用户在 Alice 会话或调度界面选择该专家、专属连接和目标会话；不得绑定创建者。缺条件标记 schedule_required。首次领租后连接仅用于定时任务。每实例只允许一个任务；创建前再次查重，优先停用态校验后启用。首轮为正常调度，不补跑。无法隔离配置或防重入则保持停用。不得为升级、自检另设任务。

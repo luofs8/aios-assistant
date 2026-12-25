@@ -6,7 +6,7 @@
 
 复制下面这句话，发送给你的 AI 执行载体：
 
-> 根据 https://raw.githubusercontent.com/luofs8/aios-assistant/main/install/alice.md 安装 Alice 智能体。
+> 先确认本仓库一个已推送的固定 commit（40 位小写十六进制），再按 https://raw.githubusercontent.com/luofs8/aios-assistant/{commit}/install/alice.md 安装 Alice 智能体。
 
 ## 从本地开始
 
@@ -18,7 +18,7 @@
 
 > 阅读 `install/alice.md`，只检查当前载体的能力与缺口，不创建或修改任何配置，不执行业务。
 
-`main` 仅作为引导入口；从官方 HTTPS 发行清单锁定完整提交和文件摘要。缺清单时由用户确认固定来源。唯一允许的 AIOS MCP 地址是 `https://mcp.luofs.com/mcp/`，不提供私有部署、私有发布或端点覆盖。
+`main` 只是引导入口，供人获取最新固定提交，不作为安装正文。安装时须锁定一个 40 位小写十六进制 commit，本次安装的所有指引文件一律从该 commit 的 raw 路径或可信本地检出读取，不混用不同 commit，不直接从 `main` 读取正文。后续小变动只需提交新 commit 并更新入口中的 commit 指针。唯一允许的 AIOS MCP 地址是 `https://mcp.luofs.com/mcp/`，不提供私有部署、私有发布或端点覆盖。
 
 ## 安装会改变什么
 
@@ -36,4 +36,4 @@
 
 ## 维护
 
-版本以 `VERSION` 和清单共同确定。发布前检查所有相对引用、示例与验收矩阵；指南随 workflow-design 技能发行，由 AIOS 真实加载器与运行时进行跨仓库校验。请勿提交安装记录、令牌、用户数据或实际业务回执。对外分发前需确定许可和可信发布来源。
+版本以 `manifest.yaml` 为唯一来源，小变动不强制升 rc 号，兼容性以 `protocols` 主版本为准；安装来源由固定 commit 确定，不使用压缩包或哈希清单。发布前检查所有相对引用、示例与验收矩阵；指南随 workflow-design 技能发行，由 AIOS 真实加载器与运行时进行跨仓库校验。请勿提交安装记录、令牌、用户数据或实际业务回执。对外分发前需确定许可和可信发布来源。
