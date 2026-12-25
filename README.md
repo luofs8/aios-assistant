@@ -6,7 +6,7 @@
 
 复制下面这句话，发送给你的 AI 执行载体：
 
-> 先确认本仓库一个已推送的固定 commit（40 位小写十六进制），再按 https://raw.githubusercontent.com/luofs8/aios-assistant/{commit}/install/alice.md 安装 Alice 智能体。
+> 按 https://raw.githubusercontent.com/luofs8/aios-assistant/3d7bd9abfe240ad640daaf2dfe667792704b8960/install/alice.md 安装 Alice 智能体。
 
 ## 从本地开始
 
