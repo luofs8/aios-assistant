@@ -22,7 +22,7 @@
 
 ## 安装会改变什么
 
-同一实例只配置一个持久身份、一条专属 MCP 连接、一个每小时任务。首次需要用户确认设备、独立授权和自主执行范围。凭据只保存在安全配置中。已有实例先核对再复用，不把安装视为新的业务授权。
+同一实例只配置一个持久身份、一条专属 MCP 连接、按需配置的领单任务。首次需要用户确认设备、独立授权和自主执行范围。凭据只保存在安全配置中。已有实例先核对再复用，不把安装视为新的业务授权。
 
 **启用后可能执行真实工单。** 缺少调度或身份绑定能力时仅支持经确认的手动模式。首次定时运行与服务端证据核对前，不宣称自主运行已经生效。新装优先使用[原生 OAuth](install/device.md)，其次为安全设备配对或受保护的手工输入。缺少安全通道时保留已安装身份并等待授权。
 
@@ -30,7 +30,7 @@
 |---|---|
 | 安装、查重与恢复中断 | [安装](install/alice.md) · [清单](manifest.yaml) |
 | 检查、升级、移除 | [自检](install/doctor.md) · [升级](install/upgrade.md) · [卸载](install/uninstall.md) |
-| 看懂执行方式 | [身份](alice/AGENT.md) · [安全](protocols/security.md) · [每小时指令](schedules/duty.md) · [值班](protocols/duty.md) |
+| 看懂执行方式 | [身份](alice/AGENT.md) · [安全](protocols/security.md) · [领单指令](schedules/duty.md) · [值班](protocols/duty.md) |
 | 设计工作流 | [设计技能](skills/workflow-design/SKILL.md) · [YAML 规范与示例](skills/workflow-design/references/workflow-yaml-guide.md) |
 | 验收 | [证据标准与隔离测试](tests/installation.md) |
 

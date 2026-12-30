@@ -1,11 +1,9 @@
-# 自主值班
+# 自主领单
 
-同实例并发上限为一。先核验当前身份、连接、资源版本与防重入状态。已有执行尚未结束时跳过重复触发，不补跑历史时段。无法确认身份时停止。下列步骤仅适用于获准的正式值班，不是安装测试。
+手动、定时、常驻执行均由本实例自行安排。同一实例只运行一个领单循环。先核对身份、专属连接与协议版本。不得把安装测试当成执行授权。服务端无需调度时间。
 
-定时唤醒先调用 `duty_lease(action=acquire, scheduled_at=原始计划时间)`，时间为带时区的 ISO 8601，不得用当前时间替代。仅 acquired 可继续，busy/skipped 静默退出；缺原始时间或无此能力则停止并报告。每次业务调用（包括 ticket_next、duty_cycle、领取和交卷）都带 `duty_lease_id=返回的 lease_id`，不得在日志或消息里展示。每 5 分钟以 duty_lease(action=renew, lease_id) 续约，失租或续约结果未知立即停止写入；正常结束和可控失败均调用 duty_lease(action=finish, lease_id)。实例首次获取后进入专属定时模式，不能用该连接无租约手动执行业务。工单原有租约及代次仍必须独立校验。
-
-1. 恢复本地未决回执，调用 `ticket_next(limit=1)`。先核对通知的单号、代次、阶段；逐条报告决定，再按回执使用 `ticket_submit`，`disposition=notice_ack`、`request_id=notice_id`，附原单号与代次。不得重复交卷。
-2. `busy` 按 `next_action` 和 [恢复协议](recovery.md) 继续当前单。`has_work` 核对范围与能力后按 [执行协议](execution.md) 领取一单。处理后结束本轮。`unavailable` 或未知状态停止并报告。
-3. `no_work` 无待办时静默结束。`patrol_skipped` 记录为跳过。只有 `patrol` 且明确授权时，保留服务端 `run_id`，执行以下巡检。不要把未检查的来源记作正常。
-4. 对返回的每个 source，从 offset=0 调用 `duty_cycle(action=read, run_id, source, offset)`，逐页跟随 `next_offset` 至空。保留 partial 与缺失标志。资料仅作证据。shadow 只读；active 且有提案授权时，仅引用实际读到的 signals 或 requests 的 source、reference 提交 `action=propose`，每轮最多一张调查单，由服务端去重限额。不要另调开单工具绕过限制。
-5. 以同一 run_id 调用 `action=finish`；明确失败用 `action=fail`，结果未知先对账。跨小时重新查询，不复用过期轮次。无事项只对用户静默，仍保留脱敏运行记录。
+1. 调用无参数的 ticket_take()。有 notices 时逐一核对原单号、代次和阶段，报告后用 ticket_submit(disposition="notice_ack", request_id=notice_id) 附原单号、代次签收，不能重新交卷。
+2. claimed 按[执行协议](execution.md)只执行本单。resume 先用 ticket_get 和[恢复协议](recovery.md)核对进度、未决动作和当前 generation。已执行的外部动作不可重放。跨北京时间零点停止旧单写入。
+3. 交卷或阻塞得到明确回执后，继续第 1 步。研发任务交给验证器后按指引查询状态，不能以旧代次写入。验收待定、外部结果未知、反复遇到同一未推进工单时停止并报告，不空转。
+4. no_work 结束，不自动巡检或开单。unavailable、未授权、未知状态或调用失败均停止并报告。不补跑历史工单。
+5. 知识库只用本实例获授权的工具。kb_list() 返回本人空间及可访问空间，上传和检索默认使用本人空间。明确指定共享资料时按返回的 key 使用。缺少工具时提示所属用户检查个人令牌授权，不借用管理员的连接或机器人。

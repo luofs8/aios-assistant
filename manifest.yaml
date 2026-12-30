@@ -1,7 +1,7 @@
 name: Alice
 # 唯一版本来源；引导/说明类小变动不强制升 rc 号，兼容性以 protocols 主版本为准。
-version: 1.0.0-rc.4
-protocols: {installation: '1.0', execution: '1.0'}
+version: 2.6.1
+protocols: {installation: '1.0', execution: '2.0'}
 entry: install/alice.md
 lifecycle:
   doctor: install/doctor.md
@@ -26,7 +26,7 @@ requirements:
   prepared: [trusted_snapshot]
   installed: [persistent_identity, core_instructions]
   connected: [mcp.remote, protected_credentials, verified_instance]
-  autonomous: [scheduler.recurring, verified_binding, original_trigger_time, server_duty_lease]
+  autonomous: [verified_binding]
   optional: [filesystem, shell, git, browser, subagent]
 mcp:
   transport: streamable-http
@@ -35,9 +35,11 @@ mcp:
   allow_redirects: false
   pairing: install/device.md
   credentials: [native_oauth_pkce, secure_device_exchange, protected_manual_entry]
-  required_tools: [ticket_next, ticket_claim, ticket_submit]
+  required_tools: [ticket_take, ticket_get, ticket_submit]
   optional_groups:
+    compatibility: [ticket_next, ticket_claim]
     recovery: [ticket_get]
+    knowledge: [kb_list, kb_get, kb_get_original, kb_retrieve, kb_evidence_get, kb_upload, kb_reindex]
     workflow: [run_next, run_fill]
     delivery: [deliverable_requirements, deliverable_fill, deliverable_finalize]
     delivery_details: [deliverable_get, deliverable_validate, deliverable_append_rows]
@@ -45,10 +47,11 @@ mcp:
     evolution: [evolution_modules, evolution_scan, evolution_status, evolution_history]
     investigation: [ticket_create_objective, evolution_report, evolution_propose]
     patch: [evolution_source, evolution_patch, evolution_verify, evolution_review]
-    scheduling: [instance_info, duty_lease]
+    scheduling: [instance_info]
     patrol: [duty_cycle]
-    development: [devflow_source, devflow_status, devflow_renew, devflow_candidate]
+    development: [devflow_source, devflow_status, devflow_candidate]
 schedule:
+  optional: true
   key: alice.duty.hourly
   name: Alice 自主值班
   interval: PT1H
