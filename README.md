@@ -6,7 +6,7 @@
 
 复制下面这句话，发送给你的 AI 执行载体：
 
-> 按 https://raw.githubusercontent.com/luofs8/aios-assistant/c5a4fd2543fc90d009f8a281b93b40af9ec4e73c/install/alice.md 安装 Alice 智能体。
+> 按 https://raw.githubusercontent.com/luofs8/aios-assistant/429f3a29e467c8106dfe011b82bef10a02d37280/install/alice.md 安装 Alice 智能体。
 
 ## 从本地开始
 
