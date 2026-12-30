@@ -21,4 +21,8 @@
 
 ## 生命周期
 
-默认 90 天，能力限定 accio 队列与 ticket_next、ticket_claim、ticket_get、ticket_submit、run_next、run_fill。不自动授权业务连接器、巡检、工作流提案、研发或发布。到期或撤销后停止执行，用户重新批准后更新绑定；不要沿用旧租约。实例页显示配对时的载体和版本、最近令牌访问、最近 ticket_next 查询和过期状态。90 分钟观察窗不证明定时任务已运行，按 [验收表](../tests/installation.md) 核对本地触发记录。吊销远程访问不会自动删除本地定时任务。
+AIOS 2.6 的设备配对和 OAuth 基础授权都要求普通账号具有「MCP 与令牌」「工单」「工作流」权限。用户在「设置 → MCP 与令牌 → 设备与实例」核对短码，独立个人令牌在「访问令牌」管理。修改登录名或密码不会撤销 MCP 访问令牌。
+
+设备凭据默认 90 天。OAuth 访问令牌有效期 1 小时，由原生客户端处理刷新，授权期限以服务端回执为准。两者都限定 accio 队列，默认工具为 ticket_next、ticket_claim、ticket_get、ticket_submit、run_next、run_fill。instance_info、duty_lease 随 ticket_next 权限校验，仍要实际发现。基础授权不含交付物写入、业务连接器、巡检、工作流提案、预测、自我进化或发布。
+
+到期或撤销后停止执行，用户重新批准后更新绑定；不要沿用旧租约。实例页显示配对时的载体和版本、最近令牌访问、最近 ticket_next 查询和过期状态。90 分钟观察窗不证明定时任务已运行，按 [验收表](../tests/installation.md) 核对本地触发记录。吊销远程访问不会自动删除本地定时任务。

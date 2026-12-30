@@ -34,6 +34,12 @@
 | 设计工作流 | [设计技能](skills/workflow-design/SKILL.md) · [YAML 规范与示例](skills/workflow-design/references/workflow-yaml-guide.md) |
 | 验收 | [证据标准与隔离测试](tests/installation.md) |
 
+## 与 AIOS 2.6 配合
+
+Alice 运行在外部载体。到 AIOS「设置 → MCP 与令牌」管理设备或个人访问令牌。「连接器 → 导入 JSON」用于 AIOS 接入其他 MCP 服务，无法完成 Alice 配对。
+
+基础连接用于 accio 工单和工作流。绑定模板的工单还要核对[交付权限](protocols/delivery.md)。[自我进化](protocols/development.md)和预测按实例授权，普通安装无需开启。安装验收只核对工具目录和身份，不触发工单或巡检。
+
 ## 维护
 
 版本以 `manifest.yaml` 为唯一来源，小变动不强制升 rc 号，兼容性以 `protocols` 主版本为准；安装来源由固定 commit 确定，不使用压缩包或哈希清单。发布前检查所有相对引用、示例与验收矩阵；指南随 workflow-design 技能发行，由 AIOS 真实加载器与运行时进行跨仓库校验。请勿提交安装记录、令牌、用户数据或实际业务回执。对外分发前需确定许可和可信发布来源。

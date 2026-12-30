@@ -1,6 +1,6 @@
 name: Alice
 # 唯一版本来源；引导/说明类小变动不强制升 rc 号，兼容性以 protocols 主版本为准。
-version: 1.0.0-rc.3
+version: 1.0.0-rc.4
 protocols: {installation: '1.0', execution: '1.0'}
 entry: install/alice.md
 lifecycle:
@@ -18,6 +18,7 @@ always_load:
 on_demand:
   workflow: protocols/workflow.md
   development: protocols/development.md
+  delivery: protocols/delivery.md
   workflow_design: skills/workflow-design/SKILL.md
   reference: skills/workflow-design/references/workflow-yaml-guide.md
 requirements:
@@ -36,7 +37,14 @@ mcp:
   credentials: [native_oauth_pkce, secure_device_exchange, protected_manual_entry]
   required_tools: [ticket_next, ticket_claim, ticket_submit]
   optional_groups:
+    recovery: [ticket_get]
     workflow: [run_next, run_fill]
+    delivery: [deliverable_requirements, deliverable_fill, deliverable_finalize]
+    delivery_details: [deliverable_get, deliverable_validate, deliverable_append_rows]
+    predict: [predict_forecast, predict_accuracy]
+    evolution: [evolution_modules, evolution_scan, evolution_status, evolution_history]
+    investigation: [ticket_create_objective, evolution_report, evolution_propose]
+    patch: [evolution_source, evolution_patch, evolution_verify, evolution_review]
     scheduling: [instance_info, duty_lease]
     patrol: [duty_cycle]
     development: [devflow_source, devflow_status, devflow_renew, devflow_candidate]
